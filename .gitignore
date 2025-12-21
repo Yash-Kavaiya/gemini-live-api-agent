@@ -27,3 +27,9 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Angular cache
+.angular/
+
+# Package lock (optional - remove if you want to track it)
+package-lock.json

@@ -68,7 +68,7 @@ export class GeminiService {
     // In production, this should be loaded from environment variables
     const apiKey = (window as any).__GEMINI_API_KEY__ ||
       (typeof process !== 'undefined' && (process as any).env?.GEMINI_API_KEY) ||
-      'AIzaSyDEEGAHO-f6wxuMP7HkIDxCR3R9nqgSGR0';
+      'AIzaSyCiU66KXvrhtYssDIii6jgswvIJHET_BNI';
 
     this.ai = new GoogleGenAI({ apiKey });
   }
