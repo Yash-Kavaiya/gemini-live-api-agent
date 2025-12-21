@@ -9,11 +9,13 @@
 
 **An enterprise-grade AI IT support platform powered by Google Gemini AI**
 
-[Live Demo](#) • [Documentation](#features) • [Getting Started](#getting-started) • [API Reference](#api-reference)
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/2e27cbbc-62a0-4a9d-9908-a4b07422add5" />
 
 </div>
 
 ## ✨ Features
+
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/0e31906f-711f-4a49-84e0-c9bad488c8a4" />
 
 ### 🎯 Core Capabilities
 - **AI-Powered Diagnostics** - Leverages Google Gemini 2.5 Flash for intelligent issue analysis
@@ -55,7 +57,7 @@ Use "Camera" to take a photo of hardware issues, error messages on external disp
 ### Live Video Stream
 Enable "Live Video" for real-time assistance. The AI can analyze frames from your video stream to provide continuous support.
 
----
+<img width="1024" height="572" alt="image" src="https://github.com/user-attachments/assets/1b54093d-f89e-4f26-939e-97ac3a086e76" />
 
 ## 🔧 API Reference
 
