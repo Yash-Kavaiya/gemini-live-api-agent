@@ -13,8 +13,6 @@
 
 </div>
 
----
-
 ## ✨ Features
 
 ### 🎯 Core Capabilities
@@ -35,64 +33,10 @@
 - **Ticket Export** - Export tickets for integration with ticketing systems
 - **Escalation Workflow** - Built-in escalation pathways for complex issues
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- npm or pnpm
-- Google Gemini API key ([Get one here](https://makersuite.google.com/app/apikey))
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/gemini-live-api-agent.git
-   cd gemini-live-api-agent
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment**
-   ```bash
-   # Copy the example environment file
-   cp .env.example .env
-   
-   # Edit .env and add your Gemini API key
-   GEMINI_API_KEY=your_api_key_here
-   ```
-
-4. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:4200`
-
----
-
-## 📁 Project Structure
-
-```
-gemini-live-api-agent/
-├── src/
-│   ├── app.component.ts      # Main Angular component
-│   ├── app.component.html    # Component template
-│   └── services/
-│       └── gemini.service.ts # Gemini AI service
-├── index.html                # Entry HTML with Google theme
-├── package.json              # Dependencies
-├── .env                      # Environment variables (gitignored)
-├── .env.example              # Environment template
-└── README.md                 # Documentation
-```
-
----
+<img width="1722" height="803" alt="image" src="https://github.com/user-attachments/assets/33f306bf-c360-4355-bc02-2c497b3aa068" />
+<img width="1722" height="803" alt="image" src="https://github.com/user-attachments/assets/f05ea7da-8f69-4a31-b520-ba8a79f961b8" />
+<img width="1722" height="803" alt="image" src="https://github.com/user-attachments/assets/31ef2803-5d19-40d8-8e3d-aa058b8468fe" />
+<img width="1722" height="803" alt="image" src="https://github.com/user-attachments/assets/73779a68-3fe4-4cc3-8dfa-1a35dd720af1" />
 
 ## 🎯 Usage
 
