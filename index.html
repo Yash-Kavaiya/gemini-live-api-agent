@@ -1,29 +1,433 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
-  <title>AI IT Ticket Solver</title>
+  <title>Madad AI - Enterprise IT Support</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <meta name="description"
+    content="Enterprise-grade AI IT Support powered by Google Gemini. Get instant solutions for your IT issues with AI-powered diagnostics." />
+  <meta name="theme-color" content="#1a73e8" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+
+  <!-- Google Fonts - Product Sans / Google Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'google-sans': ['"Google Sans"', '"Google Sans Text"', 'Roboto', 'system-ui', 'sans-serif'],
+            'roboto': ['Roboto', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            // Google Brand Colors
+            'google-blue': {
+              50: '#e8f0fe',
+              100: '#d2e3fc',
+              200: '#aecbfa',
+              300: '#8ab4f8',
+              400: '#669df6',
+              500: '#4285f4',
+              600: '#1a73e8',
+              700: '#1967d2',
+              800: '#185abc',
+              900: '#174ea6',
+            },
+            'google-red': {
+              50: '#fce8e6',
+              100: '#fad2cf',
+              200: '#f6aea9',
+              300: '#f28b82',
+              400: '#ee675c',
+              500: '#ea4335',
+              600: '#d93025',
+              700: '#c5221f',
+              800: '#a50e0e',
+              900: '#8c1d18',
+            },
+            'google-yellow': {
+              50: '#fef7e0',
+              100: '#feefc3',
+              200: '#fde293',
+              300: '#fdd663',
+              400: '#fcc934',
+              500: '#fbbc04',
+              600: '#f9ab00',
+              700: '#f29900',
+              800: '#ea8600',
+              900: '#e37400',
+            },
+            'google-green': {
+              50: '#e6f4ea',
+              100: '#ceead6',
+              200: '#a8dab5',
+              300: '#81c995',
+              400: '#5bb974',
+              500: '#34a853',
+              600: '#1e8e3e',
+              700: '#188038',
+              800: '#137333',
+              900: '#0d652d',
+            },
+            'google-surface': {
+              light: '#ffffff',
+              dark: '#1f1f1f',
+              elevated: '#2d2d2d',
+              container: '#303134',
+            },
+            'google-gray': {
+              50: '#f8f9fa',
+              100: '#f1f3f4',
+              200: '#e8eaed',
+              300: '#dadce0',
+              400: '#bdc1c6',
+              500: '#9aa0a6',
+              600: '#80868b',
+              700: '#5f6368',
+              800: '#3c4043',
+              900: '#202124',
+            },
+          },
+          boxShadow: {
+            'google': '0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15)',
+            'google-lg': '0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15)',
+            'google-xl': '0 2px 6px 2px rgba(60,64,67,0.3), 0 10px 20px 6px rgba(60,64,67,0.15)',
+          },
+          borderRadius: {
+            'google': '8px',
+            'google-lg': '16px',
+            'google-xl': '24px',
+            'google-full': '28px',
+          },
+        }
+      },
+      darkMode: 'class',
+    }
+  </script>
   <style>
-    /* Custom scrollbar for a more modern look */
+    /* Material Design 3 Styles */
+    :root {
+      --md-sys-color-primary: #1a73e8;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #d3e3fd;
+      --md-sys-color-surface: #ffffff;
+      --md-sys-color-surface-variant: #f1f3f4;
+      --md-sys-color-on-surface: #202124;
+      --md-sys-color-outline: #dadce0;
+    }
+
+    .dark {
+      --md-sys-color-primary: #8ab4f8;
+      --md-sys-color-on-primary: #062e6f;
+      --md-sys-color-primary-container: #1967d2;
+      --md-sys-color-surface: #1f1f1f;
+      --md-sys-color-surface-variant: #303134;
+      --md-sys-color-on-surface: #e8eaed;
+      --md-sys-color-outline: #5f6368;
+    }
+
+    body {
+      font-family: 'Google Sans', 'Google Sans Text', Roboto, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom scrollbar - Google style */
     ::-webkit-scrollbar {
       width: 8px;
+      height: 8px;
     }
+
     ::-webkit-scrollbar-track {
-      background: #1a202c; /* bg-gray-800 */
+      background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
-      background: #4a5568; /* bg-gray-600 */
+      background: #dadce0;
       border-radius: 4px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
-      background: #718096; /* bg-gray-500 */
+      background: #bdc1c6;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+      background: #5f6368;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #80868b;
+    }
+
+    /* Material ripple effect */
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ripple::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .ripple:hover::before {
+      opacity: 0.08;
+    }
+
+    .ripple:active::before {
+      opacity: 0.12;
+    }
+
+    /* Google Gemini animated gradient */
+    .gemini-gradient {
+      background: linear-gradient(135deg, #4285f4 0%, #a142f4 25%, #ea4335 50%, #fbbc04 75%, #34a853 100%);
+      background-size: 400% 400%;
+      animation: gemini-flow 8s ease infinite;
+    }
+
+    @keyframes gemini-flow {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Pulse animation for recording */
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .animate-pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.3;
+      animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Modal scale-in animation */
+    @keyframes scale-in {
+      0% {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .animate-scale-in {
+      animation: scale-in 0.2s ease-out;
+    }
+
+    /* Material Icons */
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+    }
+
+    .material-symbols-outlined.filled {
+      font-variation-settings:
+        'FILL' 1,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+    }
+
+    /* Markdown Prose Styles */
+    .prose {
+      color: inherit;
+    }
+
+    .prose h1,
+    .prose h2,
+    .prose h3,
+    .prose h4,
+    .prose h5,
+    .prose h6 {
+      font-weight: 600;
+      margin-top: 1em;
+      margin-bottom: 0.5em;
+      color: inherit;
+    }
+
+    .prose h1 {
+      font-size: 1.5em;
+    }
+
+    .prose h2 {
+      font-size: 1.25em;
+    }
+
+    .prose h3 {
+      font-size: 1.1em;
+    }
+
+    .prose p {
+      margin-bottom: 0.75em;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose ul,
+    .prose ol {
+      margin: 0.75em 0;
+      padding-left: 1.5em;
+    }
+
+    .prose li {
+      margin: 0.25em 0;
+    }
+
+    .prose ul {
+      list-style-type: disc;
+    }
+
+    .prose ol {
+      list-style-type: decimal;
+    }
+
+    .prose code {
+      background: rgba(0, 0, 0, 0.1);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .dark .prose code {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .prose pre {
+      background: #1f1f1f;
+      color: #e8eaed;
+      padding: 1em;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0.75em 0;
+    }
+
+    .prose pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.85em;
+    }
+
+    .prose blockquote {
+      border-left: 3px solid #4285f4;
+      padding-left: 1em;
+      margin: 0.75em 0;
+      color: #5f6368;
+    }
+
+    .dark .prose blockquote {
+      color: #9aa0a6;
+    }
+
+    .prose strong {
+      font-weight: 600;
+    }
+
+    .prose a {
+      color: #1a73e8;
+      text-decoration: underline;
+    }
+
+    .dark .prose a {
+      color: #8ab4f8;
+    }
+
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75em 0;
+    }
+
+    .prose th,
+    .prose td {
+      border: 1px solid #dadce0;
+      padding: 0.5em;
+      text-align: left;
+    }
+
+    .dark .prose th,
+    .dark .prose td {
+      border-color: #5f6368;
+    }
+
+    .prose th {
+      background: #f1f3f4;
+      font-weight: 600;
+    }
+
+    .dark .prose th {
+      background: #303134;
+    }
+
+    .prose-invert-blue code {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .prose-invert-blue a {
+      color: #d2e3fc;
     }
   </style>
-<script type="importmap">
+  <script type="importmap">
 {
   "imports": {
     "rxjs": "https://esm.sh/rxjs@^7.8.2?conditions=es2015",
@@ -43,7 +447,9 @@
 }
 </script>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans">
+
+<body class="bg-google-gray-50 dark:bg-google-gray-900 text-google-gray-900 dark:text-google-gray-100 font-google-sans">
   <app-root></app-root>
 </body>
+
 </html>
